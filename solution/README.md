@@ -29,7 +29,7 @@ The notebook is optional. Open it from the project root in VS Code or Jupyter wi
 
 ## Where to find the calculations
 
-`__main__.py` runs the five numbered entry points in order. Each task calls the shared modules and writes its outputs.
+`__main__.py` runs the five numbered entry points in order. Each task calls the shared modules in [src/](src/) and writes its outputs. [src/README.md](src/README.md) describes each module.
 
 | Module | Responsibility |
 |---|---|
