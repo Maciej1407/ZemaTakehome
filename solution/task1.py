@@ -18,6 +18,7 @@ HOURS = 4
 
 # Four one-hour purchases fill the battery. Four equal sales deliver 34 MWh.
 BUY_MW = CAPACITY_MWH / HOURS
+
 SELL_MW = BUY_MW * EFFICIENCY
 
 
@@ -40,8 +41,9 @@ def baseline_daily_dispatch(prices):
     if n < 2 * HOURS:
         raise ValueError("A full cycle needs at least eight observed hours")
 
-    # A cycle is compulsory, even if the best available trade loses money.
+    # A cycle is compulsory, even if the best available trade loses money. This is mentioned in task 3, 
     best_revenue = -np.inf
+
     # The split is the first hour eligible for sale. Leave four hours on
     # each side. On a 24-hour day the first split is 4 and the last is 20.
     for split in range(HOURS, n - HOURS + 1):
@@ -88,14 +90,23 @@ def settle(rows, site, charge, discharge):
     revenue = rows["Price"].to_numpy() * (discharge - charge)
     revenue[revenue == 0] = 0.0  # Avoid printing negative zero for idle hours.
 
+
+    # AI-generated validation checks to independently verify that
+    # the dispatch respects the battery's physical constraints,
+    # including power limits, capacity and daily terminal inventory.
+
     if np.any((charge < 0) | (charge > POWER_MW) |
               (discharge < 0) | (discharge > POWER_MW)):
         raise ValueError("Power outside battery limits")
+    
     if np.any((charge > 0) & (discharge > 0)):
         raise ValueError("Simultaneous charging and discharging")
+    
     if np.any((soc < -1e-6) | (soc > CAPACITY_MWH + 1e-6)):
         raise ValueError("Inventory outside battery limits")
+    
     last_hour = ~rows["Date"].dt.date.duplicated(keep="last")
+
     if not np.allclose(soc[last_hour], 0, atol=1e-6):
         raise ValueError("The battery must end every day empty")
 
