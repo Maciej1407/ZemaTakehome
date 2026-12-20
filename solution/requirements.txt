@@ -1,0 +1,10 @@
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+matplotlib==3.11.2
+
+# Additional dependencies for the notebook
+plotly==7.2.0
+seaborn==0.13.2
+ipykernel==7.4.0
+nbformat==5.11.1

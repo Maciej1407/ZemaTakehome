@@ -5,7 +5,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from task1 import YEAR, CAPACITY_MWH, EFFICIENCY, baseline_dispatch, settle
+if __package__:
+    from .task1 import YEAR, CAPACITY_MWH, EFFICIENCY, baseline_dispatch, settle
+else:
+    from task1 import YEAR, CAPACITY_MWH, EFFICIENCY, baseline_dispatch, settle
 
 FOLDER = Path(__file__).resolve().parent
 RESULTS = FOLDER / "results"

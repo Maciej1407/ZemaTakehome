@@ -2,4 +2,20 @@ Agents
 powerPrices
 model-dev-coding-exercise-public-master
 ProgrammingExercise_v2 6.pdf
-solution
+initial_analysis_backup.ipynb
+
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.mplcache/
+*.pyc
+.DS_Store
+/solution/dispatch.py
+/solution/data.py
+/solution/run.py
+/solution/plots.py
+/solution/tests/
+/solution/results/price_audit_2018.txt
+/solution/.gitignore
+ZEMA-Implementation-Plan.md
