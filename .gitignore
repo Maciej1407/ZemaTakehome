@@ -3,19 +3,19 @@ powerPrices
 model-dev-coding-exercise-public-master
 ProgrammingExercise_v2 6.pdf
 initial_analysis_backup.ipynb
+ZEMA-Implementation-Plan.md
 
 venv/
 .venv/
 __pycache__/
+.pytest_cache/
 .ipynb_checkpoints/
 .mplcache/
-*.pyc
+*.py[cod]
 .DS_Store
-/solution/dispatch.py
-/solution/data.py
+
+# Local files from the earlier implementation
 /solution/run.py
-/solution/plots.py
 /solution/tests/
 /solution/results/price_audit_2018.txt
 /solution/.gitignore
-ZEMA-Implementation-Plan.md

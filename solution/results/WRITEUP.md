@@ -6,7 +6,9 @@
 
 In 2018 all 14 points share 8,759 timestamps. HB_PAN appears partway through 2019. I treated each row as one hour, preserving the short day on 11 March and all 85 negative prices.
 
-**HB_WEST earned $676,010** under the daily rule. To avoid selling before buying, I tried every split of each day and kept the best four purchases before the split and four sales afterwards. I applied the loss on discharge. Four 10 MWh purchases fill the battery and leave 34 MWh to sell in four equal lots. All sites completed 365 cycles. LZ_WEST spent $7,631 more than LZ_RAYBN on purchases but received $19,359 more from sales, a net advantage of $11,728.
+**HB_WEST earned $676,010** under the daily rule. To avoid selling before buying, I tried every split of each day and kept the best four purchases before the split and four sales afterwards. I applied the loss on discharge.I applied the whole 85% once, on the way out, so four hours of buying at 10 MW fill the 40 MWh capacity exactly and each MWh bought is paid at its market price. The loss then shows up only as less energy sold: 34 MWh for every 40 MWh bought.
+
+Four 10 MWh purchases fill the battery and leave 34 MWh to sell in four equal lots. All sites completed 365 cycles. LZ_WEST spent $7,631 more than LZ_RAYBN on purchases but received $19,359 more from sales, a net advantage of $11,728.The differences come mainly from sale prices. Every site completed the same 365 cycles, so revenue depends only on the prices captured. Average sale prices ranged from $73.38/MWh at HB_WEST to $83.62/MWh at LZ_WEST, a $10.24 gap, against only $3.71 for purchase prices. HB_WEST bought cheapest, at $16.07/MWh, yet ranked tenth because its peaks were the lowest. Load zones took the top six places, while the averaged hubs, HB_BUSAVG and HB_HUBAVG, ranked near the bottom because averaging across locations smooths out local price spikes.
 
 I then optimised the full year, starting and ending empty. The battery can skip trades, recharge or carry energy overnight. At non-positive prices a binary switch prevents simultaneous buying and selling, which could otherwise earn money through energy losses.
 
@@ -29,3 +31,16 @@ I use the median fixed-schedule year to limit the influence of 2019. I assume te
 I put together the facts and worked through the reasoning step by step in my notebook. I reviewed the code that produced the figures and ran it myself to check the outputs. Given the time constraint, I asked AI to turn my findings and reasoning into prose for this write-up.
 
 I also used ChatGPT and DeepSeek to help formulate the optimisation, write and refactor Python, and check results. ChatGPT initially gave me two example dates without showing how it selected them. I asked for the selection to be reproducible, so the notebook now ranks days by the additional revenue earned and checks that both schedules started and finished empty.
+
+## What I would have done with more time
+
+One of the findings I found particularly interesting was just how dependent the annual trading revenue was on a relatively small number of exceptionally profitable days. This raises an important question when considering the actual value of the battery. How much of this revenue can we reasonably expect to repeat?
+
+Given more time, I would have explored the following:
+
+- **Historical robustness.** Extend the analysis across a longer historical period to establish how frequently extreme pricing events occur and how consistent the relative performance of the different settlement points is.
+- **Battery valuation.** Develop a discounted cash flow model using the annual trading revenues, making explicit assumptions about the battery's useful life, discount rate, operating costs and degradation. This would give an indication of how much I would be willing to pay for the battery today.
+- **Conservative stress testing.** Recalculate revenues under scenarios where extreme prices are capped or the frequency of exceptional pricing events is reduced. I would be interested in seeing how much of the investment case remains viable under more ordinary market conditions.
+- **Imperfect foresight.** Investigate how much of the theoretical optimum could realistically be captured using price forecasts available at the time of making trading decisions.
+
+Ultimately, whilst I would expect extreme pricing events to remain a feature of electricity markets, I would be reluctant to base an investment decision on the assumption that their historical frequency, magnitude and predictability will persist. I would therefore want to establish a range of plausible valuations before committing to a particular investment figure.
